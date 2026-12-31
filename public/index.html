@@ -1,0 +1,1664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="The personal portfolio of Donie Erl M. Bado, an IT student interested in network systems, technology, and creative design.">
+
+  <title>Donie Erl M. Bado | Portfolio</title>
+
+  <style>
+    /* =========================================
+       DARK ACADEMIA — CELESTIAL CONSTELLATION
+       ========================================= */
+
+    :root {
+      color-scheme: dark;
+      --black: #0b0b0c;
+      --black-soft: #111113;
+      --panel: #171719;
+      --panel-light: #202023;
+      --gold: #d6bd88;
+      --gold-bright: #f0d9a6;
+      --silver: #d0d0d3;
+      --muted: #a7a7ad;
+      --line: rgba(214, 189, 136, 0.25);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --content-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--silver);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: clip;
+      padding-top: 76px;
+    }
+
+    body::selection {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 5px;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--content-width));
+      margin-inline: auto;
+    }
+
+    .section {
+      position: relative;
+      padding: 100px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-heading {
+      margin-bottom: 42px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    h2 {
+      color: #f0ece3;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      color: var(--gold-bright);
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--silver);
+    }
+
+    .section-intro {
+      max-width: 650px;
+      color: var(--muted);
+    }
+
+    .gold-text {
+      color: var(--gold-bright);
+    }
+
+    .divider {
+      width: 72px;
+      height: 1px;
+      background: var(--gold);
+      margin-top: 22px;
+    }
+
+    /* Star and constellation background */
+
+    #constellation {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.62;
+    }
+
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      pointer-events: auto;
+      background: rgba(11, 11, 12, 0.91);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--silver);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--silver);
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .menu-toggle {
+      display: none;
+      color: var(--gold-bright);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 660px;
+      display: flex;
+      align-items: center;
+      padding: 88px 0 100px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero-kicker {
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      color: #f5f0e7;
+      font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+      letter-spacing: -0.035em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-description {
+      max-width: 580px;
+      color: var(--silver);
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 20px;
+      border: 1px solid var(--gold);
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 650;
+      transition: background 0.2s ease, color 0.2s ease,
+                  transform 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--gold);
+      color: #15120c;
+    }
+
+    .button-primary:hover {
+      background: var(--gold-bright);
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--gold-bright);
+    }
+
+    .button-secondary:hover {
+      background: rgba(214, 189, 136, 0.1);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 390px;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: min(290px, 78vw);
+      aspect-ratio: 4 / 5;
+      padding: 7px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(145deg, #d6bd88, #5e523a, #b8b8bd);
+      box-shadow: 0 0 0 10px rgba(214, 189, 136, 0.04),
+                  0 25px 80px rgba(0, 0, 0, 0.6);
+      transform: rotate(2deg);
+    }
+
+   
+    
+    
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: var(--panel);
+      filter: saturate(0.82);
+    }
+
+    .portrait-caption {
+      position: absolute;
+      bottom: 10px;
+      right: 0;
+      transform: translateX(12px);
+      background: var(--black-soft);
+      border: 1px solid var(--line);
+      padding: 12px 16px;
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .hero-note {
+      position: absolute;
+      top: 15px;
+      right: 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .about-quote {
+      border-left: 2px solid var(--gold);
+      padding: 22px 25px;
+      background: rgba(214, 189, 136, 0.045);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: #e9dfca;
+    }
+
+    .about-copy p + p {
+      margin-top: 17px;
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .fact {
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: rgba(23, 23, 25, 0.85);
+    }
+
+    .fact strong {
+      display: block;
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 27px 23px;
+      border: 1px solid var(--line);
+      background: rgba(23, 23, 25, 0.91);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .skill-symbol {
+      display: inline-block;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 17px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 9px;
+      border: 1px solid rgba(208, 208, 211, 0.2);
+      color: var(--silver);
+      font-size: 0.75rem;
+    }
+
+    /* Certificates */
+
+    .certificate-note {
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .certificate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .certificate-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      background: rgba(23, 23, 25, 0.93);
+    }
+
+    .certificate-icon {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: 1.5rem;
+    }
+
+    .certificate-card h3 {
+      font-size: 1.15rem;
+    }
+
+    .certificate-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 13px;
+    }
+
+    .text-link {
+      color: var(--gold-bright);
+      text-decoration-color: rgba(214, 189, 136, 0.5);
+      text-underline-offset: 4px;
+      font-size: 0.88rem;
+    }
+
+    .text-link:hover {
+      color: #fff1ce;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 270px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: rgba(23, 23, 25, 0.94);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .project-number {
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 17px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .project-status {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: auto;
+      padding-top: 20px;
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Contact */
+
+    .contact-panel {
+      padding: clamp(28px, 6vw, 60px);
+      text-align: center;
+      border: 1px solid var(--line);
+      background: linear-gradient(
+        135deg,
+        rgba(214, 189, 136, 0.07),
+        rgba(23, 23, 25, 0.95) 55%
+      );
+    }
+
+    .contact-panel .section-intro {
+      margin: 0 auto 25px;
+    }
+
+    .contact-details {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 25px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-details a {
+      color: var(--gold-bright);
+      text-underline-offset: 4px;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      text-align: center;
+      background: rgba(11, 11, 12, 0.92);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 30px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      .container {
+        width: min(100% - 30px, var(--content-width));
+      }
+
+      body {
+        padding-top: 68px;
+      }
+
+      .nav-wrap {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 15px 22px 22px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #111113;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 12px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 70px 0 65px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-inline: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 350px;
+      }
+
+      .hero-note {
+        right: 7%;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .certificate-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .skills-grid,
+      .about-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        font-size: 1.12rem;
+      }
+
+      .hero h1 {
+        font-size: 2.7rem;
+      }
+
+      .certificate-card {
+        padding: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ✨ GOLDEN CELESTIAL AURA */
+    .portrait-frame{
+        isolation: isolate;
+    }
+
+    .portrait-frame::before {
+        content: "";
+      position: absolute;
+      inset: -35px;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+       rgba(255, 229, 160, 0.45) 0%,
+        rgba(255, 190, 70, 0.25) 45%,
+        rgba(212, 175, 112, 0.12) 75%,
+        transparent 100%);
+      filter: blur(20px);
+      animation: goldenAura 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes goldenAura {
+        0% {
+            opacity: 0.45;
+            transform: scale(0.88);    
+        }
+        50% {
+            opacity: 0.95;
+            transform: scale(1.08);
+        }
+        100%{
+            opacity: 0.7;
+            transform: scale(1.16);
+        }
+    }
+
+    /* ✨ LIVING CELESTIAL NIGHT SKY */
+    #celestialSky {
+        position: fixed;
+        inset: -8%;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+
+        background-image:
+             linear-gradient(
+             rgba(8, 5, 22, 0.18),
+             rgba(8, 5, 22, 0.32)
+           ),
+             url("Nebula.jpg");
+        
+        background-repeat: no-repeat;
+        background-position: center, 0% 0%;
+        background-size: cover, 125% 125%;
+
+        animation: galaxyMove 24s ease-in-out infinite alternate;
+        will-change: background-position, transform;
+    }
+
+    /* Slowly drift through the galaxy */
+    @keyframes galaxyMove {
+        0% {
+            background-position: center, 0% 0%;
+        }
+        50% {
+            background-position: 50% 70%;
+        }
+        100% {
+            background-position: 100% 100%;
+        }
+    }
+    
+    /* 🌠 Shooting stars */
+    .shooting-star {
+        position: absolute;
+        top: var(--start-y);
+        left: var(--start-x);
+        width: var(--shoot-length, 130px);
+        height: 2px;
+        opacity: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 226, 155, 0.6),
+            #fff8dc
+        );
+        box-shadow: 0 0 8px #eac779, 0 0 18px rgba(255, 205, 100, 0.6);
+        transform: rotate(145deg);
+        transform-origin: right center;
+
+        animation: shootingStars var(--shoot-duration, 3s) 
+        linear var(--shoot-delay, 2s) infinite;
+    } 
+
+    .shooting-star::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: -2px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #fffbe9;
+        box-shadow: 0 0 8px 2px #ffe6a4;
+    }
+
+    @keyframes shootingStars {
+        0% {
+            opacity: 0;
+            transform: translate(0, 0) rotate(145deg);
+        }
+        8% {opacity:1;}
+        45% {opacity: 0.9;}
+        100% {
+            opacity: 0;
+            transform: translate(-150vw, 95vh) rotate(145deg);
+        }
+    }
+
+    @keyframes starFieldTwinkle {
+        0% {
+            opacity: 0;
+            transform: translate(0, 0) rotate(-35deg);
+        }
+        5% { opacity: 1; }
+        35% { opacity: 0.9; }
+        55%, 100% {
+            opacity: 0;
+            transform: translate(-300px, 210px) rotate(-35deg);
+        }
+    }
+    
+    /* ✨ LIVING, TWINKLING STARS */
+    #celestialSky::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        
+        background-image:
+            radial-gradient(2px 2px at 12% 20%, #fff9dd 98%, transparent),
+            radial-gradient(1px 1px at 24% 65%, #ffffff 98%, transparent),
+            radial-gradient(2px 2px at 44% 30%, #ffe8a6 98%, transparent),
+            radial-gradient(1px 1px at 62% 72%, #ffffff 98%, transparent),
+            radial-gradient(2px 2px at 80% 18%, #fff0c2 98%, transparent),
+            radial-gradient(1px 1px at 92% 55%, #ffffff 98%, transparent);
+
+        background-size: 320px 260px;
+        animation: starPulse 3s ease-in-out infinite alternate;
+    }
+    
+    @keyframes starPulse {
+        from { opacity: 0.3; }
+        to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #celestialSky,
+        #celestialSky::before,
+        .shooting-star {
+            animation: none;
+
+        }
+    }
+    
+    /*Random Radiant Stars*/
+    .radiant-star {
+        position:absolute;
+        left: var(--star-x);
+        top: var(--star-y);
+        width: var(--star-size, 18px);
+        height: var(--star-size, 18px);
+        pointer-events: none;
+        opacity: 0;
+        color: #fff1bc;
+        transform: translate(-50%, -50%) scale(0.2);
+        animation: radiantTwinkle var(--twinkle-time, 3s)
+            ease-in-out var(--twinkle-delay, 0) infinite;
+    }
+
+    /*Four Long Rays*/
+    .radiant-star::before,
+    .radiant-star::after{
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        border-radius: 100%;
+        background: linear-gradient( 
+            to bottom,
+            transparent,
+            rgba(255, 245, 205, 0.95),
+            #ffffff,
+            rgba(255, 219, 130, 0.8),
+            transparent
+        );
+        box-shadow: 0 0 8px rgba(255, 221, 145, 0.8);
+    }
+
+    .radiant-star::before {
+        width: 2px;
+        height: 100%;
+        transform: translate(-50%, -50%);
+    }
+
+    .radiant-star::after{
+        width:100%;
+        height: 2px;
+        transform: translate(-50%, -50%);
+    }
+
+    /* A Bright Glowing Center */
+    .radiant-star .star-core {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow:
+            0 0 5px 2px #fff5d5,
+            0 0 12px 4px rgba(255, 211, 113, 0.8),
+            0 0 24px 7px rgba(255, 184, 77, 0.35);
+        transform: translate(-50%, -50%);
+    }
+
+    @keyframes radiantTwinkle {
+        0%, 100% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+        }
+        20% {
+            opacity: 0.4;
+          transform: translate(-50%, -50%) scale(0.65) rotate(15deg);
+        }
+        38% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.15) rotate(45deg);
+        }
+        48% {
+            opacity: 0.8 ;
+            transform: translate(-50%, -50%) scale(0.85) rotate(60deg);
+        }
+        65% {
+          opacity: 0.2;
+          transform: translate(-50%, -50%) scale(0.4) rotate(80deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .radiant-star {
+          animation: none;
+          opacity: 0.75;
+          transform: translate(-50%, -50%) scale(0.8);
+        }
+      }
+  </style>
+
+</head>
+
+<body>
+  <!-- Decorative canvas. The site remains readable without it. -->
+  <canvas id="constellation" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="container nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Donie Bado home">
+        D<span>.</span>B
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Technology · Art · Curiosity</p>
+
+          <h1>
+            Donie Erl
+            <span>M. Bado</span>
+          </h1>
+
+          <p class="hero-description">
+            An Information Technology student exploring the worlds of
+            network systems, web development, and creative expression.
+            Building skills one project and one idea at a time.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">
+              Explore My Work
+            </a>
+            <a class="button button-secondary" href="#contact">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          
+
+          <div class="portrait-frame">
+            <img
+            id="profilePreview"
+            src="/Dawnie.jpg"
+            alt="Portrait of Donie Erl M. Bado">
+          </div>
+
+        
+            
+            
+
+          <div class="portrait-caption">A mind forever curious.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Chapter I · The Person</span>
+          <h2>A little about <span class="gold-text">me.</span></h2>
+          <p class="section-intro">
+            A student shaped by curiosity, creativity, and a love of
+            learning things both technical and artistic.
+          </p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="about-grid">
+          <blockquote class="about-quote">
+            “There is always something new to discover, something
+            meaningful to create, and another skill to master.”
+          </blockquote>
+
+          <div class="about-copy">
+            <p>
+              Hello! I'm <strong class="gold-text">Donie Erl M. Bado</strong>,
+              a Bachelor of Science in Information Technology student
+              majoring in Network Systems at Mindanao State University –
+              Iligan Institute of Technology (MSU-IIT).
+            </p>
+
+            <p>
+              I'm interested in technology, computer networking, and
+              building my foundation in HTML, CSS, and JavaScript.
+              Outside technical work, I enjoy drawing, crafting,
+              photography, video editing, acting, dancing, and voice-over.
+            </p>
+
+            <p>
+              This portfolio is a record of my learning journey:
+              the ideas I explore, the work I create, and the skills
+              I continue to develop.
+            </p>
+
+            <div class="about-facts">
+              <div class="fact">
+                <strong>Education</strong>
+                <span>BS Information Technology</span>
+              </div>
+              <div class="fact">
+                <strong>Specialization</strong>
+                <span>Network Systems</span>
+              </div>
+              <div class="fact">
+                <strong>Based at</strong>
+                <span>MSU-IIT · Philippines</span>
+              </div>
+              <div class="fact">
+                <strong>Interests</strong>
+                <span>Technology and creative arts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Chapter II · The Craft</span>
+          <h2>Skills & <span class="gold-text">interests.</span></h2>
+          <p class="section-intro">
+            Areas I'm learning, practicing, or exploring through
+            coursework and creative projects.
+          </p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <span class="skill-symbol" aria-hidden="true">⌘</span>
+            <h3>IT & Networking</h3>
+            <p>
+              Developing an understanding of computer systems,
+              network concepts, and technical problem-solving.
+            </p>
+            <div class="skill-tags">
+              <span class="tag">Network Systems</span>
+              <span class="tag">IT Fundamentals</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-symbol" aria-hidden="true">〈/〉</span>
+            <h3>Web Development</h3>
+            <p>
+              Learning to create structured, responsive web pages
+              and interactive browser experiences.
+            </p>
+            <div class="skill-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-symbol" aria-hidden="true">✧</span>
+            <h3>Visual Design</h3>
+            <p>
+              Exploring visual concepts, composition, drawing,
+              crafting, and creative presentation.
+            </p>
+            <div class="skill-tags">
+              <span class="tag">Drawing</span>
+              <span class="tag">Design</span>
+              <span class="tag">Crafting</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-symbol" aria-hidden="true">◷</span>
+            <h3>Media & Editing</h3>
+            <p>
+              Creating and exploring visual stories through
+              photography and video-editing projects.
+            </p>
+            <div class="skill-tags">
+              <span class="tag">Photography</span>
+              <span class="tag">Video Editing</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-symbol" aria-hidden="true">♫</span>
+            <h3>Performance & Voice</h3>
+            <p>
+              Expressing ideas through voice-over, acting,
+              dancing, and performance-based creativity.
+            </p>
+            <div class="skill-tags">
+              <span class="tag">Voice-over</span>
+              <span class="tag">Acting</span>
+              <span class="tag">Dancing</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-symbol" aria-hidden="true">∞</span>
+            <h3>Collaboration</h3>
+            <p>
+              Learning with others, sharing ideas, and contributing
+              to academic and creative group projects.
+            </p>
+            <div class="skill-tags">
+              <span class="tag">Teamwork</span>
+              <span class="tag">Communication</span>
+            </div>
+          </article> 
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="section" id="certificates">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Chapter III · The Milestones</span>
+          <h2>Certificates & <span class="gold-text">learning.</span></h2>
+          <p class="section-intro">
+            A place to showcase certificates, completed training,
+            workshops, and other learning milestones.
+          </p>
+          <div class="divider"></div>
+        </div>
+
+        <p class="certificate-note">
+          Replace these sample entries with your actual certificates.
+          Add each PDF to the public/certificates folder.
+        </p>
+
+        <div class="certificate-grid">
+          <article class="certificate-card">
+            <div class="certificate-icon" aria-hidden="true">✦</div>
+            <div>
+              <h3>TrailBlazing Leadership Certificate.</h3>
+              <p>
+            
+              </p>
+              <a
+                class="text-link"
+                href="TrailBlazing Leadership.jpg"
+                target="_blank"
+                rel="noopener noreferrer">
+                View certificate ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="certificate-card">
+            <div class="certificate-icon" aria-hidden="true">✧</div>
+            <div>
+              <h3>Transformative Leadrership Certificate.</h3>
+              <p>
+                
+              </p>
+              <a
+                class="text-link"
+                href="Transformative Impact.jpg"
+                target="_blank"
+                rel="noopener noreferrer">
+                View certificate ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Chapter IV · The Work</span>
+          <h2>Selected <span class="gold-text">projects.</span></h2>
+          <p class="section-intro">
+            Academic work, creative concepts, and personal projects
+            that reflect my interests and learning journey.
+          </p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-number">PROJECT · 01</span>
+            <h3>SMS-Based Evacuation Information & Navigation System</h3>
+            <p>
+              An academic concept exploring how SMS-based information
+              and navigation support could help people access evacuation
+              guidance during emergencies.
+            </p>
+            <span class="project-status">Academic concept</span>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">PROJECT · 02</span>
+            <h3>CCS PASUNDAYAG — Street Fighter Promo</h3>
+            <p>
+              A creative promotional concept inspired by fighting-game
+              visuals, character poses, storytelling, and cinematic
+              presentation for a college event.
+            </p>
+            <span class="project-status">Creative concept</span>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">PROJECT · 03</span>
+            <h3>Visual Concepts & Event Design</h3>
+            <p>
+              Exploring visual identity, symbols, layouts, and
+              presentation ideas for school activities and creative
+              collaborations.
+            </p>
+            <span class="project-status">Creative work</span>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">PROJECT · 04</span>
+            <h3>Personal Portfolio Website</h3>
+            <p>
+              This responsive portfolio, built with HTML, CSS,
+              and JavaScript and served through the BSL framework.
+            </p>
+            <span class="project-status">Portfolio project</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <span class="eyebrow">Final Chapter · The Conversation</span>
+          <h2>Let's connect.</h2>
+          <p class="section-intro">
+            Have a project idea, a creative collaboration, or an
+            opportunity to learn together? I'd be happy to connect.
+          </p>
+
+          <a
+            class="button button-primary"
+            href="mailto:donieerl.bado@g.msuiit.edu.ph">
+            Send Me an Email
+          </a>
+
+          <div class="contact-details">
+            <!-- Replace these placeholders with your real details. -->
+            <span>Email: donieerl.bado@g.msuiit.edu.ph</span>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="year"></span> Donie Erl M. Bado.
+        Crafted with curiosity and <span>✦</span>.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================
+    // MOBILE NAVIGATION
+    // =========================================
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("is-open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Automatically update the footer year.
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // =========================================
+    // CONSTELLATION BACKGROUND
+    // Lightweight canvas: stars and connecting lines.
+    // Respects the device's reduced-motion preference.
+    // =========================================
+
+    (function () {
+      const canvas = document.getElementById("constellation");
+      const context = canvas.getContext("2d");
+
+      if (!context) {
+        canvas.style.display = "none";
+        return;
+      }
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let animationFrame = null;
+      let lastFrame = 0;
+
+      const goldColor = "214, 189, 136";
+      const silverColor = "208, 208, 211";
+
+      function createStars() {
+        const area = width * height;
+        const count = Math.min(
+          105,
+          Math.max(30, Math.floor(area / 14000))
+        );
+
+        stars = [];
+
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 1.4 + 0.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.7 + 0.3,
+            gold: Math.random() > 0.45
+          });
+        }
+      }
+
+      function resizeCanvas() {
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = Math.floor(width * pixelRatio);
+        canvas.height = Math.floor(height * pixelRatio);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+
+        context.setTransform(
+          pixelRatio, 0, 0, pixelRatio, 0, 0
+        );
+
+        createStars();
+        draw(0, true);
+      }
+
+      function draw(time, still = false) {
+        context.clearRect(0, 0, width, height);
+
+        const connectionDistance = width < 600 ? 95 : 125;
+
+        // Draw faint constellation connections.
+        for (let i = 0; i < stars.length; i++) {
+          for (let j = i + 1; j < stars.length; j++) {
+            const a = stars[i];
+            const b = stars[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < connectionDistance) {
+              const opacity =
+                (1 - distance / connectionDistance) * 0.19;
+
+              context.beginPath();
+              context.moveTo(a.x, a.y);
+              context.lineTo(b.x, b.y);
+              context.strokeStyle =
+                "rgba(" + goldColor + "," + opacity + ")";
+              context.lineWidth = 0.6;
+              context.stroke();
+            }
+          }
+        }
+
+        // Draw the stars.
+        stars.forEach(function (star) {
+          const twinkle = still
+            ? 0.75
+            : 0.58 + Math.sin(
+                time * 0.001 * star.speed + star.phase
+              ) * 0.22;
+
+          const color = star.gold ? goldColor : silverColor;
+
+          context.beginPath();
+          context.arc(
+            star.x,
+            star.y,
+            star.radius,
+            0,
+            Math.PI * 2
+          );
+
+          context.fillStyle =
+            "rgba(" + color + "," + twinkle + ")";
+          context.fill();
+        });
+      }
+
+      function animate(time) {
+        if (reducedMotion.matches) {
+          animationFrame = null;
+          draw(0, true);
+          return;
+        }
+
+        // Limit drawing to approximately 30 frames per second.
+        if (time - lastFrame >= 33) {
+          draw(time);
+          lastFrame = time;
+        }
+
+        animationFrame = window.requestAnimationFrame(animate);
+      }
+
+      function startAnimation() {
+        if (animationFrame !== null) {
+          window.cancelAnimationFrame(animationFrame);
+          animationFrame = null;
+        }
+
+        if (reducedMotion.matches) {
+          draw(0, true);
+        } else {
+          animationFrame = window.requestAnimationFrame(animate);
+        }
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+
+      if (typeof reducedMotion.addEventListener === "function") {
+        reducedMotion.addEventListener("change", startAnimation);
+      }
+
+      resizeCanvas();
+      startAnimation();
+    })();
+
+    (function () {
+        // Create the sky only once
+        if (document.getElementById("celestialSky")) return;
+
+        const sky = document.createElement("div");
+        sky.id = "celestialSky";
+        sky.setAttribute("aria-hidden", "true");
+        document.body.prepend(sky);
+
+        // Create shooting stars
+        for (let i = 0; i < 5; i++) {
+            const star = document.createElement("span");
+            star.className = "shooting-star";
+
+            star.style.setProperty("--start-x", (105 + Math.random() * 30) + "%");
+            star.style.setProperty("--start-y", (Math.random() * 65) + "%");
+            star.style.setProperty("--shoot-length", (80 + Math.random() * 100) + "px");
+            star.style.setProperty("--shoot-duration", (8 + Math.random() * 4) + "s");
+            star.style.setProperty("--shoot-delay", (-Math.random() * 7) + "s");
+
+            sky.appendChild(star);
+        }
+    })();
+
+    /* Create Randomly Twinkling Stars */
+    (function () {
+      const sky = document.getElementById("celestialSky");
+      if (!sky || sky.dataset.radiantStarsCreated === "true") return;
+
+      sky.dataset.radiantStarsCreated = "true";
+
+      const starCount = 24;
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("span");
+        const core = document.createElement("span");
+        star.className = "radiant-star";
+        core.className = "star-core";
+        star.appendChild(core);
+
+
+        star.style.setProperty("--star-x", (4 + Math.random() * 92) + "%");
+        star.style.setProperty("--star-y", (4 + Math.random() * 92) + "%");
+        star.style.setProperty("--star-size", (10 + Math.random() * 18) + "px");
+        star.style.setProperty("--twinkle-time", (2 + Math.random() * 5) + "s");
+        star.style.setProperty("--twinkle-delay", (-Math.random() * 7) + "s");
+
+        sky.appendChild(star);
+      }
+    })();
+  </script>
+</body>
+</html>
